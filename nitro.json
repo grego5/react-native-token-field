@@ -1,0 +1,26 @@
+{
+  "cxxNamespace": [
+    "tokenfield"
+  ],
+  "ios": {
+    "iosModuleName": "ReactNativeTokenField"
+  },
+  "android": {
+    "androidNamespace": [
+      "tokenfield"
+    ],
+    "androidCxxLibName": "ReactNativeTokenField"
+  },
+  "autolinking": {
+    "TokenField": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridTokenField"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridTokenField"
+      }
+    }
+  }
+}

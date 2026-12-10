@@ -1,0 +1,29 @@
+{
+  "uiViewClassName": "TokenField",
+  "supportsRawText": false,
+  "bubblingEventTypes": {},
+  "directEventTypes": {},
+  "validAttributes": {
+    "defaultValue": true,
+    "initialSelection": true,
+    "placeholder": true,
+    "editable": true,
+    "allowFontScaling": true,
+    "maxFontSizeMultiplier": true,
+    "cursorColor": true,
+    "selectionColor": true,
+    "scrollEnabled": true,
+    "submitBehavior": true,
+    "returnKeyType": true,
+    "contentInset": true,
+    "textStyle": true,
+    "tokenStyle": true,
+    "onChange": true,
+    "onTokenSelect": true,
+    "onFocus": true,
+    "onBlur": true,
+    "onSubmitEditing": true,
+    "onContentSizeChange": true,
+    "hybridRef": true
+  }
+}

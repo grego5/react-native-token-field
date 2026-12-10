@@ -1,0 +1,41 @@
+{
+  "name": "react-native-token-field-example",
+  "private": true,
+  "version": "1.0.0",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "typecheck": "tsc --noEmit",
+    "android:prebuild": "expo prebuild --platform android --no-install",
+    "android:clean": "expo prebuild --platform android --clean --no-install",
+    "android:debug": "expo run:android --no-bundler",
+    "android:preview": "expo run:android --variant release --no-install --no-bundler"
+  },
+  "expo": {
+    "install": {
+      "exclude": [
+        "typescript",
+        "react-native-token-field"
+      ]
+    }
+  },
+  "overrides": {
+    "minimatch": "11.0.10"
+  },
+  "dependencies": {
+    "expo": "~58.1.2",
+    "expo-build-properties": "~58.0.12",
+    "expo-constants": "~58.0.16",
+    "expo-dev-client": "~58.0.21",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-nitro-modules": "0.37.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-token-field": "file:.."
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  }
+}
+

@@ -1,0 +1,35 @@
+apply plugin: 'com.android.library'
+apply plugin: 'org.jetbrains.kotlin.android'
+apply from: '../nitrogen/generated/android/ReactNativeTokenField+autolinking.gradle'
+
+android {
+  namespace 'com.margelo.nitro.tokenfield'
+  compileSdk rootProject.ext.has('compileSdkVersion') ? rootProject.ext.compileSdkVersion : 36
+
+  if (rootProject.ext.has('ndkVersion')) ndkVersion rootProject.ext.ndkVersion
+
+  defaultConfig {
+    minSdk rootProject.ext.has('minSdkVersion') ? rootProject.ext.minSdkVersion : 24
+    externalNativeBuild {
+      cmake {
+        arguments '-DANDROID_STL=c++_shared', '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
+        def abis = rootProject.findProperty('reactNativeArchitectures')
+        if (abis) abiFilters(*abis.split(','))
+      }
+    }
+  }
+
+  buildFeatures { prefab true }
+  externalNativeBuild { cmake { path 'CMakeLists.txt' } }
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+  kotlinOptions { jvmTarget = '17' }
+}
+
+dependencies {
+  implementation 'com.facebook.react:react-android'
+  implementation project(':react-native-nitro-modules')
+  testImplementation 'junit:junit:4.13.2'
+}
